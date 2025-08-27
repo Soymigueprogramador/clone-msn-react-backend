@@ -3,7 +3,9 @@ import express from "express";
 import { createServer } from "http";
 import { Server } from "socket.io";
 import cors from "cors";
-//import socket from './socket/socket.js'
+import dotenv from 'dotenv';
+
+dotenv.config(); // Integracion de dotenv
 
 const app = express();
 const httpServer = createServer(app);
@@ -76,7 +78,7 @@ io.on("connection", (socket) => {
 });
 
 // Levantar servidor
-const PORT = 3001;
+const PORT = process.env.PORT || 8080;
 httpServer.listen(PORT, () => {
-  console.log(`Servidor corriendo en http://localhost:${PORT}`);
+  console.log(`Servidor corriendo en ${PORT}`);
 });
